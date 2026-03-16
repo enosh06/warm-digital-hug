@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Hug For You | My Love</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Particles -->
+    <div id="particles-container"></div>
+
+    <!-- Section 1: Opening -->
+    <section id="hero" class="active">
+        <div class="content">
+            <div class="heart-container" id="main-heart">
+                <img src="assets/heart.png" alt="Pure Love Heart" class="floating-heart">
+            </div>
+            <div class="editorial-text">
+                <span class="eyebrow">A Note For You</span>
+                <p class="fade-in">Hey my love…</p>
+                <p class="fade-in subtle">I know the world feels a little heavier today, and your body is carrying a weight of its own.</p>
+                <p class="fade-in">I built this small sanctuary just for you—a place where every interaction is a quiet promise of my love.</p>
+            </div>
+            <button class="primary-btn" onclick="startHug()">Rest Your Heart Here</button>
+        </div>
+    </section>
+
+    <!-- Section 2: Virtual Hug -->
+    <section id="virtual-hug">
+        <div class="hug-arms-container">
+            <div class="arm left-arm"></div>
+            <div class="arm right-arm"></div>
+        </div>
+        <div class="content">
+            <h1 class="script-font editorial-h1">A Quiet Embrace</h1>
+            <p class="lead">Close your eyes and lean into the thought of my arms around you.</p>
+            <p class="sub-lead">Soft, steady, and certain. I'm right here.</p>
+            <button class="secondary-btn" onclick="scrollToSection('heart-tree')">continue tenderly</button>
+        </div>
+    </section>
+
+    <!-- Section: Heart Tree -->
+    <section id="heart-tree">
+        <div class="tree-container">
+            <svg class="tree-svg" viewBox="0 0 200 200">
+                <!-- Simple stylized tree trunk and branches -->
+                <path d="M100,180 Q100,140 100,100" stroke="#5e4b4b" stroke-width="4" fill="none" />
+                <path d="M100,140 Q80,120 60,110" stroke="#5e4b4b" stroke-width="3" fill="none" />
+                <path d="M100,140 Q120,120 140,110" stroke="#5e4b4b" stroke-width="3" fill="none" />
+                <path d="M100,110 Q90,90 80,70" stroke="#5e4b4b" stroke-width="2" fill="none" />
+                <path d="M100,110 Q110,90 120,70" stroke="#5e4b4b" stroke-width="2" fill="none" />
+            </svg>
+            <div id="tree-leaves-container"></div>
+        </div>
+        <div class="content">
+            <h1 class="script-font">The Tree of Tenderness</h1>
+            <p class="lead">Like leaves in the wind, my thoughts always fall back to you.</p>
+            <button class="secondary-btn" onclick="scrollToSection('pain-relief')">Next 🌸</button>
+        </div>
+    </section>
+
+    <!-- Section 3: Pain Relief -->
+    <section id="pain-relief">
+        <div class="content">
+            <div class="pad-container">
+                <img src="assets/pad.png" alt="Heating Pad" class="heating-pad">
+            </div>
+            <p>If I could remove your cramps and take them for myself, I would do it instantly.</p>
+            <p>Since I can’t… I’ll just love you extra today.</p>
+            
+            <div id="comfort-message" class="message-box">Press for comfort...</div>
+            <button class="relief-btn" onclick="showComfortMessage()">Press When Cramp Hurts</button>
+            
+            <button class="next-btn" onclick="scrollToSection('reasons')">Next ❤️</button>
+        </div>
+    </section>
+
+    <!-- Section 4: Reasons -->
+    <section id="reasons">
+        <div class="content">
+            <h1 class="script-font">Reasons I Love You</h1>
+            <div id="reason-text" class="message-box">Click to see why...</div>
+            <button class="love-btn" onclick="showReason()">Show Me Why You Love Me ❤️</button>
+            <button class="next-btn" onclick="scrollToSection('ending')">Last One ✨</button>
+        </div>
+    </section>
+
+    <!-- Section 5: Ending -->
+    <section id="ending">
+        <div class="stars-overlay"></div>
+        <div class="content">
+            <p class="fade-in">Even on days when you feel tired, emotional, or in pain…</p>
+            <p class="fade-in">you’re still the most beautiful person in my world.</p>
+            <p class="fade-in">And if today feels hard… just remember you never go through anything alone again.</p>
+            
+            <div class="final-text">
+                <div class="neon-heart-container">
+                    <svg viewBox="0 0 100 100" class="neon-heart-svg">
+                        <path id="heart-path-data" class="neon-heart-path" pathLength="1" d="M50,30 C35,10 10,25 10,50 C10,75 50,95 50,95 C50,95 90,75 90,50 C90,25 65,10 50,30 Z" />
+                    </svg>
+                    <div class="drawing-hand">✍️</div>
+                </div>
+                <h1 class="script-font">I love you.</h1>
+                <p>Today. Tomorrow. Even on your worst days.</p>
+            </div>
+
+            <div class="pulse-heart">❤️</div>
+            
+            <div class="extra-controls">
+                <button class="hand-btn" onclick="holdHand()">Hold my hand 🤝</button>
+                <button class="voice-btn" onclick="playVoice()">Voice Note 🎙️</button>
+            </div>
+            
+            <div id="hand-overlay" class="overlay hidden">
+                <div class="hand-animation">
+                    <!-- We can use a CSS animation for this -->
+                    <div class="hand mine"></div>
+                    <div class="hand yours"></div>
+                    <p>I'm holding you tight.</p>
+                    <button onclick="closeOverlay()">Close</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comfort Timer Notification -->
+    <div id="comfort-timer" class="timer-toast hidden">
+        Drink water my love 💗
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
